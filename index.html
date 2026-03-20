@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lina Berrios — Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Gambetta:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --card: #0e0e0e;
+      --white: #ffffff;
+      --off: #f2f2f2;
+      --text: #e8e8e8;
+      --muted: #8a8a8a;
+      --faded: #4a4a4a;
+      --gold: #c5a55a;
+      --gold-light: #dcc07a;
+      --gold-dark: #a88b3e;
+      --serif: 'Gambetta', 'Georgia', serif;
+      --sans: 'Instrument Sans', sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#1a1a1a;border-radius:10px}
+    img{display:block;max-width:100%}
+
+    .r{opacity:0;transform:translateY(50px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+    .r.v{opacity:1;transform:translateY(0)}
+    .rr{opacity:0;transform:translateX(60px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+    .rr.v{opacity:1;transform:translateX(0)}
+    .d1{transition-delay:.1s}.d2{transition-delay:.22s}.d3{transition-delay:.34s}
+
+    /* LANGUAGE TOGGLE */
+    .lang-toggle{
+      position:fixed;top:1.4rem;right:3rem;z-index:1000;
+      display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+      border-radius:50px;overflow:hidden;backdrop-filter:blur(10px);
+    }
+    .lang-btn{
+      padding:.45rem 1rem;font-size:.6rem;font-weight:600;letter-spacing:.14em;
+      text-transform:uppercase;border:none;background:transparent;color:var(--muted);
+      cursor:pointer;transition:all .4s var(--ease);font-family:var(--sans);
+    }
+    .lang-btn.active{background:var(--gold);color:var(--bg)}
+    .lang-btn:hover:not(.active){color:var(--white)}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;width:100%;z-index:999;padding:1.4rem 3rem;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference;pointer-events:none}
+    nav *{pointer-events:auto}
+    .logo{font-family:var(--serif);font-size:1rem;color:#fff;text-decoration:none;font-weight:500}
+    .nav-links{list-style:none;display:flex;gap:2rem}
+    .nav-links a{font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-decoration:none;position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:#fff;transition:width .5s var(--ease)}
+    .nav-links a:hover::after{width:100%}
+
+    /* HERO */
+    .hero{min-height:100vh;padding:8rem 3rem 5rem;display:flex;align-items:center;position:relative;background:#000;overflow:hidden}
+    .hero-bg{
+      position:absolute;inset:0;
+      background:radial-gradient(ellipse 50% 45% at 55% 40%,rgba(197,165,90,.06),transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 75%,rgba(197,165,90,.03),transparent),
+        linear-gradient(170deg,#000 0%,#060606 40%,#0a0a0a 100%);
+    }
+    .hero-noise{position:absolute;inset:0;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:128px}
+    /* Thin gold line across the hero */
+    .hero-line{position:absolute;top:50%;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(197,165,90,.12) 30%,rgba(197,165,90,.12) 70%,transparent);z-index:1}
+
+    .hero-grid{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr .8fr;gap:5rem;align-items:center}
+    .hero-text{max-width:520px}
+    .hero-eyebrow{font-size:.6rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem;display:inline-flex;align-items:center;gap:.7rem;opacity:0;animation:rise 1.4s .2s var(--ease) forwards}
+    .hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold)}
+    .hero h1{font-family:var(--serif);font-size:clamp(2.4rem,4.5vw,3.8rem);color:#fff;font-weight:400;line-height:1.15;margin-bottom:1.5rem;opacity:0;animation:rise 1.5s .35s var(--ease) forwards}
+    .hero h1 em{font-style:italic;color:var(--gold)}
+    .hero-bio{font-family:var(--serif);font-size:.95rem;color:rgba(255,255,255,.35);line-height:1.9;margin-bottom:2rem;opacity:0;animation:rise 1.5s .5s var(--ease) forwards}
+    .hero-details{display:flex;gap:2.5rem;margin-bottom:2.5rem;opacity:0;animation:rise 1.5s .6s var(--ease) forwards;flex-wrap:wrap}
+    .hero-detail{position:relative;padding-left:1rem}
+    .hero-detail::before{content:'';position:absolute;left:0;top:.2rem;width:2px;height:70%;background:var(--gold);border-radius:2px}
+    .hero-detail span{display:block;font-size:.55rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--faded);margin-bottom:.15rem}
+    .hero-detail strong{font-family:var(--serif);font-size:1rem;color:#fff;font-weight:400}
+    .hero-cta{opacity:0;animation:rise 1.5s .7s var(--ease) forwards;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+    .link{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--gold);display:inline-flex;align-items:center;gap:.7rem;transition:gap .5s var(--ease),color .3s}
+    .link:hover{gap:1.2rem;color:var(--gold-light)}
+    .link .ln{width:25px;height:1px;background:currentColor;transition:width .5s var(--ease)}
+    .link:hover .ln{width:45px}
+    .link-light{color:var(--gold)}
+    @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+    .hero-photo-wrap{position:relative;display:flex;justify-content:center;opacity:0;animation:rise 1.6s .4s var(--ease) forwards}
+    .hero-photo-wrap img{width:100%;max-width:370px;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+    /* Gold frame accent behind photo */
+    .hero-photo-wrap::before{
+      content:'';position:absolute;top:-12px;right:-12px;bottom:12px;left:12px;
+      border:1px solid rgba(197,165,90,.15);border-radius:4px;z-index:-1;
+    }
+    .photo-tag{position:absolute;bottom:-1rem;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--bg);white-space:nowrap;padding:.5rem 1.2rem;font-size:.58rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-radius:2px;box-shadow:0 6px 20px rgba(197,165,90,.25)}
+
+    .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:rise 1.6s 1.2s var(--ease) forwards}
+    .scroll-hint span{font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.15);font-weight:600}
+    .scroll-line{width:1px;height:35px;position:relative;overflow:hidden}
+    .scroll-line::after{content:'';position:absolute;top:-35px;left:0;width:1px;height:35px;background:linear-gradient(to bottom,transparent,var(--gold));animation:pulse 2.2s ease-in-out infinite}
+    @keyframes pulse{0%{transform:translateY(0)}100%{transform:translateY(70px)}}
+
+    /* LISTINGS */
+    .listings{padding:7rem 3rem;background:var(--card)}
+    .listings-top{max-width:1200px;margin:0 auto 3.5rem;display:flex;justify-content:space-between;align-items:flex-end}
+    .listings-top h2{font-family:var(--serif);font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:400;color:#fff}
+    .listings-top h2 em{font-style:italic;color:var(--gold)}
+    .listings-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+    .listing{position:relative;overflow:hidden;border-radius:4px;cursor:pointer;aspect-ratio:3/4}
+    .listing-bg{position:absolute;inset:0;transition:transform .8s var(--ease)}
+    .listing:hover .listing-bg{transform:scale(1.04)}
+    .listing:nth-child(1) .listing-bg{background:linear-gradient(155deg,#1a1a1a,#0d0d0d 55%,#050505)}
+    .listing:nth-child(2) .listing-bg{background:linear-gradient(155deg,#1e1e1e,#101010 55%,#060606)}
+    .listing:nth-child(3) .listing-bg{background:linear-gradient(155deg,#181818,#0b0b0b 55%,#040404)}
+    /* Subtle gold border on hover */
+    .listing{border:1px solid rgba(197,165,90,0);transition:border-color .6s var(--ease)}
+    .listing:hover{border-color:rgba(197,165,90,.2)}
+    .listing-info{position:absolute;bottom:0;left:0;right:0;padding:2rem 1.8rem 1.6rem;background:linear-gradient(to top,rgba(0,0,0,.95) 40%,transparent);z-index:2}
+    .listing-status{font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.3rem}
+    .listing-price{font-family:var(--serif);font-size:1.5rem;color:#fff}
+    .listing-addr{color:rgba(255,255,255,.35);font-size:.78rem;margin:.15rem 0 .6rem}
+    .listing-meta{display:flex;gap:1rem;font-size:.66rem;color:rgba(255,255,255,.22);font-weight:500;letter-spacing:.03em}
+
+    /* CONTACT */
+    .contact{padding:6rem 3rem;background:var(--bg);position:relative;overflow:hidden;text-align:center}
+    .contact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 45% 40% at 50% 55%,rgba(197,165,90,.04),transparent)}
+    /* Gold divider line at top */
+    .contact-line{width:60px;height:1px;background:var(--gold);margin:0 auto 3rem;opacity:.4}
+    .contact-inner{position:relative;z-index:2;max-width:550px;margin:0 auto}
+    .contact-inner h2{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);color:#fff;font-weight:400;line-height:1.2;margin-bottom:1rem}
+    .contact-inner h2 em{font-style:italic;color:var(--gold)}
+    .contact-inner>p{font-family:var(--serif);color:rgba(255,255,255,.25);font-size:.9rem;line-height:1.85;margin-bottom:2.5rem}
+    .contact-methods{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin-bottom:2.5rem}
+    .cm-item h4{font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+    .cm-item a{font-family:var(--serif);font-size:1.1rem;color:#fff;text-decoration:none;transition:color .3s}
+    .cm-item a:hover{color:var(--gold)}
+    /* Instagram link */
+    .ig-link{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:500;letter-spacing:.06em;transition:color .3s;margin-top:.5rem}
+    .ig-link:hover{color:var(--gold)}
+    .ig-link svg{width:16px;height:16px;fill:currentColor}
+
+    footer{padding:1.5rem 3rem;background:var(--bg);border-top:1px solid rgba(255,255,255,.03);display:flex;justify-content:space-between;align-items:center;font-size:.62rem;color:rgba(255,255,255,.1)}
+    footer a{color:rgba(255,255,255,.1);text-decoration:none;transition:color .3s}
+    footer a:hover{color:var(--gold)}
+
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem}.nav-links{display:none}
+      .lang-toggle{right:1.5rem;top:1rem}
+      .hero{padding:7rem 1.5rem 4rem}
+      .hero-grid{grid-template-columns:1fr;gap:2.5rem;text-align:center}
+      .hero-text{max-width:100%}
+      .hero-eyebrow{justify-content:center}
+      .hero-details{justify-content:center}
+      .hero-cta{justify-content:center}
+      .hero-photo-wrap img{max-width:250px}
+      .hero-photo-wrap{order:-1}
+      .hero-photo-wrap::before{top:-8px;right:-8px;bottom:8px;left:8px}
+      .hero-line{display:none}
+      .listings{padding:5rem 1.5rem}
+      .listings-top{flex-direction:column;align-items:flex-start;gap:1rem}
+      .listings-grid{grid-template-columns:1fr;max-width:380px;margin:0 auto}
+      .listing{aspect-ratio:4/5}
+      .contact{padding:5rem 1.5rem}
+      .contact-methods{gap:1.8rem}
+      footer{flex-direction:column;gap:.4rem;text-align:center;padding:1.2rem}
+    }
+  </style>
+</head>
+<body>
+
+<!-- LANGUAGE TOGGLE -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('es')">ES</button>
+</div>
+
+<nav>
+  <a href="#" class="logo">Lina Berrios</a>
+  <ul class="nav-links">
+    <li><a href="#listings" data-en="Listings" data-es="Propiedades">Listings</a></li>
+    <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- SECTION 1: LINA -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-line"></div>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-eyebrow" data-en="Georgia" data-es="Georgia">Georgia</div>
+      <h1 data-en="Lina Berrios<br><em>Real Estate, Redefined.</em>" data-es="Lina Berrios<br><em>Bienes Ra&iacute;ces, Redefinidos.</em>">Lina Berrios<br><em>Real Estate, Redefined.</em></h1>
+      <p class="hero-bio" data-en="Serving clients across Georgia with the professionalism, dedication, and personal touch that every transaction deserves. Bilingual service &mdash; English and Spanish &mdash; so every client feels at home." data-es="Atendiendo a clientes en Georgia con el profesionalismo, la dedicaci&oacute;n y el trato personalizado que cada transacci&oacute;n merece. Servicio biling&uuml;e &mdash; ingl&eacute;s y espa&ntilde;ol &mdash; para que cada cliente se sienta como en casa.">Serving clients across Georgia with the professionalism, dedication, and personal touch that every transaction deserves. Bilingual service &mdash; English and Spanish &mdash; so every client feels at home.</p>
+      <div class="hero-details">
+        <div class="hero-detail"><span data-en="Brokerage" data-es="Corredur&iacute;a">Brokerage</span><strong>Coldwell Banker</strong></div>
+        <div class="hero-detail"><span data-en="Office" data-es="Oficina">Office</span><strong>Connor Realty</strong></div>
+        <div class="hero-detail"><span data-en="Licensed In" data-es="Licenciada en">Licensed In</span><strong>Georgia</strong></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="link" data-en="Get in touch" data-es="Cont&aacute;ctame"><span class="link-text">Get in touch</span> <span class="ln"></span></a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <img src="lina.png" alt="Lina Berrios">
+      <div class="photo-tag">Coldwell Banker</div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- SECTION 2: LISTINGS -->
+<section class="listings" id="listings">
+  <div class="listings-top">
+    <div>
+      <h2 class="r" data-en="Featured <em>listings</em>" data-es="Propiedades <em>destacadas</em>">Featured <em>listings</em></h2>
+    </div>
+    <a href="#contact" class="link link-light r d1" data-en="Work with Lina" data-es="Trabaja con Lina"><span class="link-text">Work with Lina</span> <span class="ln"></span></a>
+  </div>
+  <div class="listings-grid">
+    <div class="listing r">
+      <div class="listing-bg"></div>
+      <div class="listing-info">
+        <div class="listing-status" data-en="Just Listed" data-es="Reci&eacute;n listada">Just Listed</div>
+        <div class="listing-price">$425,000</div>
+        <div class="listing-addr">318 Magnolia Ave, Savannah, GA</div>
+        <div class="listing-meta"><span>4 Bed</span><span>3 Bath</span><span>2,100 sqft</span></div>
+      </div>
+    </div>
+    <div class="listing r d1">
+      <div class="listing-bg"></div>
+      <div class="listing-info">
+        <div class="listing-status" data-en="Under Contract" data-es="Bajo contrato">Under Contract</div>
+        <div class="listing-price">$389,000</div>
+        <div class="listing-addr">215 E Liberty St, Savannah, GA</div>
+        <div class="listing-meta"><span>3 Bed</span><span>2 Bath</span><span>1,850 sqft</span></div>
+      </div>
+    </div>
+    <div class="listing r d2">
+      <div class="listing-bg"></div>
+      <div class="listing-info">
+        <div class="listing-status" data-en="Sold" data-es="Vendida">Sold</div>
+        <div class="listing-price">$715,000</div>
+        <div class="listing-addr">1200 Abercorn St, Savannah, GA</div>
+        <div class="listing-meta"><span>5 Bed</span><span>4 Bath</span><span>3,400 sqft</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-line"></div>
+  <div class="contact-inner">
+    <h2 class="r" data-en="Let's make your next move <em>happen.</em>" data-es="Hagamos que tu pr&oacute;ximo paso <em>sea realidad.</em>">Let's make your next move <em>happen.</em></h2>
+    <p class="r d1" data-en="Buying, selling, or relocating to Georgia. Reach out &mdash; I&rsquo;d love to help." data-es="Compra, venta o mudanza a Georgia. Escr&iacute;beme &mdash; ser&aacute; un placer ayudarte.">Buying, selling, or relocating to Georgia. Reach out &mdash; I'd love to help.</p>
+    <div class="contact-methods r d2">
+      <div class="cm-item">
+        <h4 data-en="Call / Text" data-es="Llamar / Texto">Call / Text</h4>
+        <a href="tel:+15551234567">(555) 123-4567</a>
+      </div>
+      <div class="cm-item">
+        <h4>Email</h4>
+        <a href="mailto:lina@coldwellbanker.com">lina@coldwellbanker.com</a>
+      </div>
+    </div>
+    <a href="https://instagram.com/linabbrealtor" target="_blank" class="ig-link r d3">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @linabbrealtor
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 Lina Berrios &middot; Coldwell Banker Connor Realty</span>
+  <a href="https://instagram.com/linabbrealtor" target="_blank">@linabbrealtor</a>
+</footer>
+
+<script>
+  // Scroll reveals
+  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.r,.rl,.rr').forEach(function(el){obs.observe(el)});
+
+  // LANGUAGE SWITCHER
+  // Every element with data-en and data-es attributes gets its content
+  // swapped when you click EN or ES. Simple and clean.
+  function setLang(lang) {
+    // Update toggle buttons
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.classList.remove('active');
+    });
+    document.querySelector('.lang-btn[onclick="setLang(\'' + lang + '\')"]').classList.add('active');
+
+    // Update html lang attribute
+    document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+
+    // Swap all translatable content
+    document.querySelectorAll('[data-' + lang + ']').forEach(function(el) {
+      var val = el.getAttribute('data-' + lang);
+      // For elements that contain child HTML (like links with spans inside)
+      if (el.classList.contains('link') || el.tagName === 'A' && el.querySelector('.link-text')) {
+        var textSpan = el.querySelector('.link-text');
+        if (textSpan) { textSpan.textContent = val; return; }
+      }
+      // For elements with inner HTML (h1, h2 with <em> tags)
+      if (val.indexOf('<') !== -1) {
+        el.innerHTML = val;
+      } else {
+        el.textContent = val;
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
